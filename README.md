@@ -1,5 +1,7 @@
 # Savdo — till, stock and nasiya for a small shop
 
+![Savdo](docs/preview.jpg)
+
 **Live demo:** https://servicecentrnational003-afk.github.io/savdo/
 
 A point-of-sale web app for a neighbourhood grocery (*do'kon*) in Uzbekistan. It runs in the browser, works offline and installs on a phone like an app. The demo opens a fictional shop with 30 days of trading already in it.
@@ -17,6 +19,19 @@ A point-of-sale web app for a neighbourhood grocery (*do'kon*) in Uzbekistan. It
 
 ![Reports](docs/reports.png)
 
+## Telegram bot, without a server
+
+The till itself runs the shop's Telegram bot. The owner creates a bot with @BotFather, pastes the token in **Settings → Telegram**, and opens the link the till shows. From then on:
+
+- **Reports on demand:** today, the last 7 days (with a text bar chart), debtors, what is running out. Buttons or `/bugun`, `/hafta`, `/nasiya`, `/kam`.
+- **End-of-day report** at a chosen hour. If the till was closed at that hour, yesterday's report arrives when it opens in the morning.
+- **Instant alerts:** a product crossed its minimum, a large nasiya sale (with the customer's new balance).
+- **Nasiya reminders:** one tap prepares a polite message for the customer, ready to forward.
+
+How it works: the browser long-polls the Bot API (`getUpdates`) and answers from the local database, so the shop's data never goes to a server. Every call is a form-encoded POST, a CORS "simple request" with no preflight. A Web Lock keeps exactly one tab polling, since Telegram rejects two concurrent `getUpdates`, and a BroadcastChannel brings sales from other tabs to the bot. Pairing uses a one-time 6-digit code from the till's screen; the bot reveals nothing before that, ignores group chats, and rotates the code after 5 wrong tries. The trade-off: the bot answers while the till is open, which is how a shop till is used during the day.
+
+The command router (`src/bot/router.ts`) and the message builders are pure functions with tests; the runner is the only part that touches the network.
+
 ## Engineering notes
 
 - **Money is integer so'm.** Weighed quantities are kept in grams internally, so `1.235 kg × 24 000` is exactly `29 640`, not a float.
@@ -30,7 +45,7 @@ A point-of-sale web app for a neighbourhood grocery (*do'kon*) in Uzbekistan. It
 
 ## Stack
 
-TypeScript, React, Vite, Dexie (IndexedDB), ZXing (camera barcode reading, loaded only when the camera opens), Vitest with fake-indexeddb. CI runs type checks, tests and the build, then deploys to GitHub Pages.
+TypeScript, React, Vite, Dexie (IndexedDB), Telegram Bot API, ZXing (camera barcode reading, loaded only when the camera opens), Vitest with fake-indexeddb. CI runs type checks, tests and the build, then deploys to GitHub Pages.
 
 ```bash
 npm install
@@ -41,7 +56,7 @@ npm run build
 
 ## Status
 
-A concept demo, not a product. The shop, its customers and their phone numbers are made up. No data leaves the browser.
+A concept demo, not a product. The shop, its customers and their phone numbers are made up. No data leaves the browser except the bot's messages, which go straight to the owner's Telegram. The preview photo is AI-generated; the till on the tablet is a real screenshot.
 
 ---
 
@@ -53,6 +68,7 @@ A concept demo, not a product. The shop, its customers and their phone numbers a
 - Насия: долг записывается на покупателя, оплаты гасят самые старые покупки первыми.
 - Склад: остатки, приход со средней себестоимостью, предупреждения, внутренние штрихкоды EAN-13.
 - Отчёты: выручка и прибыль по дням, способы оплаты, топ продаж, прогноз, на сколько дней хватит товара.
+- Telegram-бот без сервера: отчёты по кнопкам, итоги дня в заданный час, сообщения о том, что товар заканчивается, и о крупной насии, напоминания должникам. Ботом управляет сама касса, данные магазина никуда не уходят.
 - Данные хранятся на устройстве, есть резервная копия в файл. Интерфейс на узбекском и русском.
 
 Концепт, не настоящий магазин.

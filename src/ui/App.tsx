@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { seed } from '../db/seed';
 import { dictionaries, LangContext, type Lang } from '../i18n';
+import { BotProvider } from './bot';
 import { Nasiya } from './Nasiya';
 import { Reports } from './Reports';
 import { Settings } from './Settings';
@@ -45,6 +46,7 @@ export function App() {
   const t = ctx.t;
   return (
     <LangContext.Provider value={ctx}>
+      <BotProvider>
       <div className="app">
         <header className="top">
           <div className="brand">
@@ -78,6 +80,7 @@ export function App() {
             : <Settings />}
         </main>
       </div>
+      </BotProvider>
     </LangContext.Provider>
   );
 }

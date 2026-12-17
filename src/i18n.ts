@@ -41,6 +41,16 @@ const uz = {
   about: "Savdo — kichik do'kon uchun kassa, ombor va nasiya. Internet bo'lmasa ham ishlaydi: ma'lumotlar shu qurilmada saqlanadi.",
   install: "Telefonga o'rnatish: brauzer menyusida «Bosh ekranga qo'shish».",
   som: "so'm",
+  tg: {
+    title: 'Telegram-bot', intro: "Kassa bot orqali egasiga hisobot yuboradi: kun yakuni, nasiya, kam qolgan tovarlar. Server kerak emas — bot shu kassa ochiq turganda ishlaydi.",
+    step1: "1. Telegramda @BotFather → /newbot. Bot yarating va tokenni oling.", token: 'Bot tokeni', connect: 'Ulash',
+    badToken: "Token noto'g'ri yoki bot o'chirilgan", step2: "2. Botni oching va kodni yuboring:", openBot: 'Botni ochish',
+    connected: 'Ulangan', owner: 'Egasi', evening: 'Kun yakuni hisoboti', off: "O'chiq", alerts: "Tezkor xabarlar: kam qolgan tovar, katta nasiya",
+    threshold: 'Nasiya xabari, summadan', testSend: 'Hisobotni hozir yuborish', sent: 'Yuborildi', disconnect: 'Uzish',
+    note: "Token faqat shu qurilmada saqlanadi.",
+    status: { off: "O'chiq", starting: 'Ulanmoqda…', pairing: 'Kod kutilmoqda', online: 'Ishlayapti', offline: "Internet yo'q, qayta urinadi",
+      badToken: "Token noto'g'ri", otherTab: 'Boshqa oynada ishlayapti', conflict: 'Bot boshqa joyda ham ishlatilmoqda' },
+  },
 };
 
 type Dict = typeof uz;
@@ -84,6 +94,16 @@ const ru: Dict = {
   about: 'Savdo — касса, склад и насия для небольшого магазина. Работает без интернета: данные хранятся на этом устройстве.',
   install: 'Установить на телефон: в меню браузера «Добавить на главный экран».',
   som: 'сум',
+  tg: {
+    title: 'Telegram-бот', intro: 'Касса присылает владельцу отчёты через бота: итоги дня, насия, что заканчивается. Сервер не нужен — бот работает, пока открыта касса.',
+    step1: '1. В Telegram откройте @BotFather → /newbot. Создайте бота и получите токен.', token: 'Токен бота', connect: 'Подключить',
+    badToken: 'Токен неверный или бот удалён', step2: '2. Откройте бота и отправьте код:', openBot: 'Открыть бота',
+    connected: 'Подключено', owner: 'Владелец', evening: 'Отчёт в конце дня', off: 'Выкл.', alerts: 'Мгновенные сообщения: товар заканчивается, крупная насия',
+    threshold: 'Сообщать о насии от', testSend: 'Прислать отчёт сейчас', sent: 'Отправлено', disconnect: 'Отключить',
+    note: 'Токен хранится только на этом устройстве.',
+    status: { off: 'Выключен', starting: 'Подключается…', pairing: 'Ждёт код', online: 'Работает', offline: 'Нет интернета, повторит',
+      badToken: 'Неверный токен', otherTab: 'Работает в другой вкладке', conflict: 'Бот используется где-то ещё' },
+  },
 };
 
 export const dictionaries: Record<Lang, Dict> = { uz, ru };

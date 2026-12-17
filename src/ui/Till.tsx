@@ -1,5 +1,6 @@
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useEffect, useMemo, useReducer, useRef, useState } from 'react';
+import { announceSale } from '../bot/events';
 import { commitSale } from '../db/db';
 import { cartReducer, emptyCart, normalizeQty, priceCart, type Cart } from '../domain/cart';
 import { CheckoutError } from '../domain/checkout';
@@ -82,6 +83,7 @@ export function Till() {
     setBusy(true);
     try {
       const r = await commitSale(db, { cart, method, customerId: customerId || undefined, tendered: cash ?? undefined });
+      announceSale(r.sale);
       setDone({ sale: r.sale, change: r.change });
       dispatch({ type: 'clear' });
       setTendered(''); setCustomerId(''); setMethod('cash');

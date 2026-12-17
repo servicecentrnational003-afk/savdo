@@ -174,3 +174,11 @@ details { margin-top: 8px; font-size: 13px; color: var(--ink2); } details table 
   .mobile-bar b { color: var(--accent); }
   .main { padding: 12px; }
 }
+.bot h2 { display: flex; align-items: center; gap: 10px; }
+.pill { font-size: 12px; font-weight: 500; padding: 2px 9px; border-radius: 99px; background: var(--paper); border: 1px solid var(--line); }
+.pill::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 6px; vertical-align: 1px; background: var(--ink2); }
+.pill.on::before { background: var(--good); } .pill.wait::before { background: var(--accent); } .pill.bad::before { background: var(--bad); }
+.pair { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.code { font: 700 34px/1 ui-monospace, "Cascadia Mono", Consolas, monospace; letter-spacing: .08em; padding: 12px 18px; background: var(--paper); border: 1px dashed var(--line); border-radius: 10px; }
+.card .form { display: flex; flex-direction: column; gap: 10px; }
+a.btn { text-decoration: none; }

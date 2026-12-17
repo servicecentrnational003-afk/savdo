@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import { exportBackup, importBackup } from '../db/db';
 import { useT } from '../i18n';
+import { BotSettings } from './BotSettings';
 import { db } from './store';
 
 export function Settings() {
@@ -31,6 +32,7 @@ export function Settings() {
         <p>{t.about}</p>
         <p className="muted">{t.install}</p>
       </section>
+      <BotSettings />
       <section className="card">
         <h2>{t.backup}</h2>
         <div className="pay-row left">
